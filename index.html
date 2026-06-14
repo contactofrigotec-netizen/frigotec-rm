@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frigotec RM | Refrigeración y Climatización Santiago</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo+Expanded:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+  :root {
+    --grafito: #1A2024;
+    --acero: #2E3A40;
+    --crema: #E8E4DC;
+    --naranja: #FF6A1A;
+    --acero-claro: #8FA3AC;
+    --blanco: #FAF8F4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--crema);
+    color: var(--grafito);
+    line-height: 1.5;
+  }
+
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  /* ===== HEADER ===== */
+  header {
+    position: sticky;
+    top: 0;
+    background: var(--grafito);
+    color: var(--blanco);
+    padding: 18px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    border-bottom: 3px solid var(--naranja);
+  }
+
+  .logo {
+    font-family: 'Archivo Expanded', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-mark {
+    width: 30px; height: 30px;
+    border: 2px solid var(--naranja);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--naranja);
+    transform: rotate(45deg);
+  }
+  .logo-mark span { transform: rotate(-45deg); }
+
+  nav a {
+    color: var(--acero-claro);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-left: 28px;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--naranja); }
+  .nav-cta {
+    background: var(--naranja);
+    color: var(--grafito) !important;
+    padding: 8px 16px;
+    border-radius: 2px;
+    font-weight: 700;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    padding: 70px 32px 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--acero);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--acero);
+    display: inline-block;
+    padding-bottom: 6px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    line-height: 1.05;
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+    max-width: 850px;
+  }
+
+  .hero h1 .accent { color: var(--naranja); }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--acero);
+    max-width: 540px;
+    margin-bottom: 40px;
+  }
+
+  /* Work order panel — signature element */
+  .work-order {
+    border: 2px solid var(--grafito);
+    background: var(--blanco);
+    max-width: 640px;
+    position: relative;
+  }
+  .work-order::before {
+    content: '';
+    position: absolute;
+    top: -2px; left: -2px;
+    width: 14px; height: 14px;
+    background: var(--naranja);
+  }
+
+  .wo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--grafito);
+    color: var(--blanco);
+    padding: 12px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+  }
+  .wo-header .folio { color: var(--naranja); font-weight: 600; }
+
+  .wo-body { padding: 24px 20px; }
+
+  .wo-row {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--acero-claro);
+    font-size: 0.92rem;
+  }
+  .wo-row:last-child { border-bottom: none; }
+
+  .wo-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--acero);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    align-self: center;
+  }
+
+  .wo-value { font-weight: 600; }
+
+  .status-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #FFE8DA;
+    color: var(--naranja);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 2px;
+    letter-spacing: 1px;
+  }
+  .status-tag::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--naranja);
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .wo-cta {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px solid var(--grafito);
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: 'Archivo Expanded', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 14px 24px;
+    border-radius: 2px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.15s, box-shadow 0.15s;
+    border: 2px solid var(--grafito);
+  }
+  .btn:hover { transform: translateY(-2px); }
+
+  .btn-primary {
+    background: var(--naranja);
+    color: var(--grafito);
+    border-color: var(--naranja);
+  }
+  .btn-primary:hover { box-shadow: 4px 4px 0 var(--grafito); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--grafito);
+  }
+  .btn-secondary:hover { box-shadow: 4px 4px 0 var(--naranja); border-color: var(--naranja); }
+
+  /* ===== SERVICE SECTIONS ===== */
+  .service-section {
+    padding: 80px 32px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .service-section.alt {
+    background: var(--grafito);
+    color: var(--blanco);
+    max-width: 100%;
+    padding: 80px 32px;
+  }
+  .service-section.alt .inner { max-width: 1100px; margin: 0 auto; }
+  .service-section.alt .wo-label,
+  .service-section.alt .section-num { color: var(--acero-claro); }
+  .service-section.alt .service-item { border-color: #3D4A52; }
+  .service-section.alt .service-item h3 { color: var(--blanco); }
+
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--acero);
+    letter-spacing: 1px;
+  }
+
+  .service-section h2 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    letter-spacing: -0.5px;
+  }
+
+  .service-desc {
+    color: var(--acero);
+    max-width: 600px;
+    margin-bottom: 40px;
+    font-size: 1.02rem;
+  }
+  .service-section.alt .service-desc { color: var(--acero-claro); }
+
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 0;
+    border-top: 2px solid var(--grafito);
+  }
+  .service-section.alt .service-grid { border-color: var(--acero-claro); }
+
+  .service-item {
+    padding: 24px 20px;
+    border-bottom: 1px solid var(--acero-claro);
+    border-right: 1px solid var(--acero-claro);
+  }
+
+  .service-item .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--naranja);
+    letter-spacing: 1.5px;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .service-item h3 {
+    font-family: 'Archivo Expanded', sans-serif;
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+
+  .service-item p {
+    font-size: 0.9rem;
+    color: var(--acero);
+  }
+  .service-section.alt .service-item p { color: var(--acero-claro); }
+
+  /* ===== COVERAGE ===== */
+  .coverage {
+    padding: 80px 32px;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .coverage-visual {
+    border: 2px solid var(--grafito);
+    background: var(--blanco);
+    aspect-ratio: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .coverage-visual svg { width: 80%; height: 80%; }
+
+  .coverage-tag {
+    position: absolute;
+    top: 16px; left: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    color: var(--acero);
+  }
+
+  .coverage h2 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+  }
+
+  .coverage p { color: var(--acero); margin-bottom: 16px; max-width: 460px; }
+
+  .coverage-list {
+    list-style: none;
+    margin-top: 24px;
+  }
+  .coverage-list li {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--acero-claro);
+    display: flex;
+    justify-content: space-between;
+  }
+  .coverage-list li span:last-child { color: var(--naranja); font-weight: 700; }
+
+  /* ===== CONTACT ===== */
+  .contact {
+    background: var(--grafito);
+    color: var(--blanco);
+    padding: 90px 32px;
+    text-align: center;
+  }
+
+  .contact-inner { max-width: 700px; margin: 0 auto; }
+
+  .contact h2 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(2.2rem, 6vw, 3.6rem);
+    margin-bottom: 18px;
+    letter-spacing: -1px;
+  }
+  .contact h2 .accent { color: var(--naranja); }
+
+  .contact p { color: var(--acero-claro); margin-bottom: 36px; font-size: 1.05rem; }
+
+  .contact-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+
+  .contact-buttons .btn-secondary {
+    color: var(--blanco);
+    border-color: var(--acero-claro);
+  }
+  .contact-buttons .btn-secondary:hover { border-color: var(--naranja); }
+
+  .social-row {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+  }
+  .social-row a {
+    color: var(--acero-claro);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .social-row a:hover { color: var(--naranja); border-color: var(--naranja); }
+
+  footer {
+    background: var(--grafito);
+    color: var(--acero-claro);
+    text-align: center;
+    padding: 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    border-top: 1px solid #3D4A52;
+  }
+
+  @media (max-width: 760px) {
+    nav a:not(.nav-cta) { display: none; }
+    .coverage { grid-template-columns: 1fr; gap: 32px; }
+    .wo-row { grid-template-columns: 110px 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+
+  /* Focus visibility */
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--naranja);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-mark"><span>F°</span></div>
+    FRIGOTEC RM
+  </div>
+  <nav>
+    <a href="#camaras">Cámaras de frío</a>
+    <a href="#climatizacion">Climatización</a>
+    <a href="#cobertura">Cobertura</a>
+    <a href="#contacto" class="nav-cta">WhatsApp</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">Mantenimiento · Instalación · Servicio de urgencia</div>
+  <h1>Tu equipo de frío no avisa<br>cuando va a <span class="accent">fallar</span>.</h1>
+  <p class="hero-sub">Mantenimiento preventivo y correctivo para cámaras de frío alimentarias y climatización domiciliaria/oficinas hasta 24.000 BTU. Cobertura en toda la Región Metropolitana.</p>
+
+  <div class="work-order">
+    <div class="wo-header">
+      <span>ORDEN DE SERVICIO</span>
+      <span class="folio">N° 001</span>
+    </div>
+    <div class="wo-body">
+      <div class="wo-row">
+        <span class="wo-label">Servicios</span>
+        <span class="wo-value">Mant. preventivo / correctivo / instalación</span>
+      </div>
+      <div class="wo-row">
+        <span class="wo-label">Equipos</span>
+        <span class="wo-value">Cámaras de frío · Splits hasta 24.000 BTU</span>
+      </div>
+      <div class="wo-row">
+        <span class="wo-label">Cobertura</span>
+        <span class="wo-value">Región Metropolitana de Santiago</span>
+      </div>
+      <div class="wo-row">
+        <span class="wo-label">Estado</span>
+        <span class="wo-value"><span class="status-tag">Disponible para agendar</span></span>
+      </div>
+      <div class="wo-cta">
+        <a href="#" class="btn btn-primary">→ Agendar visita por WhatsApp</a>
+        <a href="#camaras" class="btn btn-secondary">Ver servicios</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="service-section" id="camaras">
+  <div class="section-head">
+    <h2>Cámaras de frío alimentarias</h2>
+    <span class="section-num">LÍNEA 01 / 02</span>
+  </div>
+  <p class="service-desc">Mantención programada y soporte correctivo para mantener la cadena de frío sin interrupciones, con respaldo técnico y registro para control sanitario.</p>
+
+  <div class="service-grid">
+    <div class="service-item">
+      <span class="tag">PREVENTIVO</span>
+      <h3>Mantención preventiva programada</h3>
+      <p>Limpieza de evaporador y condensador, revisión de presiones y verificación de carga de refrigerante.</p>
+    </div>
+    <div class="service-item">
+      <span class="tag">PREVENTIVO</span>
+      <h3>Revisión de sellos y burletes</h3>
+      <p>Control de hermeticidad de puertas para eficiencia energética y cumplimiento sanitario.</p>
+    </div>
+    <div class="service-item">
+      <span class="tag">DETECCIÓN</span>
+      <h3>Detección de fugas de gas</h3>
+      <p>Diagnóstico de pérdidas de refrigerante antes de que afecten la temperatura interna.</p>
+    </div>
+    <div class="service-item">
+      <span class="tag">CORRECTIVO</span>
+      <h3>Reparación de componentes</h3>
+      <p>Cambio de compresores, ventiladores, presostatos, termostatos y válvulas de expansión.</p>
+    </div>
+    <div class="service-item">
+      <span class="tag">CORRECTIVO</span>
+      <h3>Recarga de gas refrigerante</h3>
+      <p>Recarga según tipo de equipo (R404A, R507, R290 y otros).</p>
+    </div>
+    <div class="service-item">
+      <span class="tag">URGENCIA</span>
+      <h3>Servicio de urgencia</h3>
+      <p>Atención prioritaria cuando la cámara deja de enfriar y el stock está en riesgo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="service-section alt" id="climatizacion">
+  <div class="inner">
+    <div class="section-head">
+      <h2>Climatización hasta 24.000 BTU</h2>
+      <span class="section-num">LÍNEA 02 / 02</span>
+    </div>
+    <p class="service-desc">Instalación y mantención de equipos split e inverter para hogares y oficinas, con foco en eficiencia y vida útil del equipo.</p>
+
+    <div class="service-grid">
+      <div class="service-item">
+        <span class="tag">INSTALACIÓN</span>
+        <h3>Instalación de equipos split / inverter</h3>
+        <p>Montaje de unidad interior y exterior, tendido de línea, cableado dedicado y puesta en marcha.</p>
+      </div>
+      <div class="service-item">
+        <span class="tag">PREVENTIVO</span>
+        <h3>Mantención y lavado</h3>
+        <p>Limpieza de filtros, serpentines y unidad exterior para mantener el rendimiento.</p>
+      </div>
+      <div class="service-item">
+        <span class="tag">CORRECTIVO</span>
+        <h3>Recarga de gas refrigerante</h3>
+        <p>Recarga de gas R410A / R32 según especificación del equipo.</p>
+      </div>
+      <div class="service-item">
+        <span class="tag">CORRECTIVO</span>
+        <h3>Reparación de fallas</h3>
+        <p>Diagnóstico y reparación de fallas eléctricas y mecánicas (placas, motores, capacitores).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="coverage" id="cobertura">
+  <div class="coverage-visual">
+    <span class="coverage-tag">ZONA-RM-001</span>
+    <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="95" stroke="#1A2024" stroke-width="2" stroke-dasharray="6 6"/>
+      <circle cx="100" cy="100" r="60" stroke="#1A2024" stroke-width="2"/>
+      <circle cx="100" cy="100" r="4" fill="#FF6A1A"/>
+      <line x1="100" y1="5" x2="100" y2="195" stroke="#8FA3AC" stroke-width="1"/>
+      <line x1="5" y1="100" x2="195" y2="100" stroke="#8FA3AC" stroke-width="1"/>
+      <text x="100" y="100" text-anchor="middle" dy="-70" font-family="JetBrains Mono, monospace" font-size="10" fill="#2E3A40">SANTIAGO</text>
+    </svg>
+  </div>
+  <div>
+    <span class="eyebrow">Cobertura</span>
+    <h2>Toda la Provincia de Santiago</h2>
+    <p>Atendemos cámaras de frío y equipos de climatización en toda la Región Metropolitana, con visitas técnicas agendadas según zona.</p>
+    <ul class="coverage-list">
+      <li><span>Zona poniente</span><span>OK</span></li>
+      <li><span>Zona oriente</span><span>OK</span></li>
+      <li><span>Zona norte</span><span>OK</span></li>
+      <li><span>Zona sur</span><span>OK</span></li>
+      <li><span>Centro</span><span>OK</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="contact-inner">
+    <h2>Agenda tu <span class="accent">visita técnica</span></h2>
+    <p>Diagnóstico, mantención o instalación. Respondemos por WhatsApp en horario hábil y atendemos urgencias coordinadas previamente.</p>
+    <div class="contact-buttons">
+      <a href="#" class="btn btn-primary">→ Escribir por WhatsApp</a>
+      <a href="mailto:contacto@frigotecrm.cl" class="btn btn-secondary">contacto@frigotecrm.cl</a>
+    </div>
+    <div class="social-row">
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 FRIGOTEC RM — MANTENIMIENTO DE REFRIGERACIÓN Y CLIMATIZACIÓN · REGIÓN METROPOLITANA
+</footer>
+
+</body>
+</html>
